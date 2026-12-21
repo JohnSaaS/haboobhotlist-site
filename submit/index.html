@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Submit an event: Haboob Hotlist</title>
+<meta name="description" content="Hosting something in Phoenix? Tell us about it.">
+<link rel="canonical" href="https://haboobhotlist.com/submit/">
+<meta property="og:title" content="Submit an event: Haboob Hotlist">
+<meta property="og:description" content="Hosting something in Phoenix? Tell us about it.">
+<meta property="og:type" content="website">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#0b0b0b;color:#f5f5f5;
+    font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.6}
+  .wrap{max-width:600px;margin:0 auto;padding:64px 24px 80px}
+  .mark{font-size:clamp(38px,11vw,62px);font-weight:900;line-height:0.9;
+    letter-spacing:1px;text-transform:uppercase}
+  .mark span{color:#FF7A33}
+  h1{font-size:22px;margin:34px 0 10px;font-weight:800}
+  p{color:#b8b8b8;font-size:17px;margin:0 0 16px}
+  .lede{font-size:19px;color:#ddd;margin-top:28px}
+  form{margin:30px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+  input,textarea{flex:1 1 260px;min-width:0;background:#161616;border:1px solid #303030;
+    color:#f5f5f5;padding:15px 14px;border-radius:6px;font-size:16px;font-family:inherit}
+  input:focus,textarea:focus{outline:2px solid #FF7A33;border-color:#FF7A33}
+  textarea{flex-basis:100%;min-height:90px;resize:vertical}
+  button{background:#FF7A33;color:#0b0b0b;font-weight:800;border:0;padding:15px 26px;
+    border-radius:6px;font-size:16px;cursor:pointer;flex:0 0 auto;font-family:inherit}
+  button:hover{background:#FF955C}
+  button:disabled{opacity:.55;cursor:default}
+  /* Honeypot: off-screen and hidden from assistive tech, so only a bot fills it. */
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .msg{margin-top:18px;font-size:16px;min-height:24px}
+  .ok{color:#7fd48a} .err{color:#e78a8a}
+  .fine{color:#6d6d6d;font-size:14px;margin-top:34px}
+  a{color:#FF7A33}
+  /* A real button, not a text link in a sentence. Ko-fi red so it never
+     competes with the gold Subscribe button, and a tap target big enough
+     to hit on a phone without aiming. */
+  .tip{display:inline-block;background:#FF5E5B;color:#fff;font-weight:800;
+    text-decoration:none;padding:15px 30px;border-radius:8px;font-size:16px;
+    min-width:200px;text-align:center}
+  .tip:hover{background:#ff7a78}
+  .nav{margin-top:46px;font-size:15px;color:#6d6d6d}
+  .nav a{margin-right:18px;text-decoration:none}
+  .fact{border-left:3px solid #FF7A33;padding:4px 0 4px 16px;margin:30px 0 22px}
+  .fact-label{font-size:11px;letter-spacing:2px;color:#FF7A33;font-weight:800}
+  #fact-text{color:#b8b8b8;font-size:16px;margin:8px 0 6px;line-height:1.6}
+  #fact-src{font-size:13px;color:#FF7A33;text-decoration:none}
+  /* Archive pages only (see render_archive_page / render_archive_index_page
+     below), namespaced with arch-/night- so nothing above collides. */
+  .night-block{margin:32px 0}
+  .night-h{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#FF7A33;
+    font-weight:800;border-bottom:1px solid #303030;padding-bottom:8px;margin-bottom:6px}
+  .night-h .night-date{color:#6d6d6d;font-weight:400;text-transform:none;letter-spacing:0}
+  .arch-ev{padding:14px 0;border-bottom:1px solid #1c1c1c}
+  .arch-ev:last-child{border-bottom:0}
+  .arch-time{color:#6d6d6d;font-size:13px}
+  .arch-title{color:#FF7A33;font-weight:800;text-decoration:none;font-size:17px}
+  .arch-title:hover{text-decoration:underline}
+  .arch-price{display:inline-block;font-size:12px;font-weight:800;color:#7fd48a;margin-left:10px}
+  .arch-venue{color:#b8b8b8;font-size:14px;margin-top:3px}
+  .arch-blurb{color:#8a8a8a;font-size:14px;margin-top:5px}
+  .arch-empty{color:#6d6d6d;font-size:14px;font-style:italic;padding:6px 0}
+  .arch-list{list-style:none;padding:0;margin:22px 0}
+  .arch-list li{padding:14px 0;border-bottom:1px solid #1c1c1c}
+  .arch-list a{font-weight:800;font-size:18px;text-decoration:none;color:#FF7A33}
+  .arch-list a:hover{text-decoration:underline}
+</style></head>
+<body><div class="wrap">
+  <div class="mark">Haboob<br><span>Hotlist</span></div>
+
+  <h1>Hosting something? Tell us.</h1>
+  <p>Shows, openings, markets, benefits, weird one-offs. If it is happening in
+     Phoenix and people should know, send it over. A real person reads these.</p>
+  <form id="ev" novalidate>
+    <input type="text" name="title" placeholder="What is it called?" required>
+    <input type="text" name="event_date" placeholder="When? (e.g. Fri Sep 12, 8 PM)">
+    <input type="text" name="venue" placeholder="Where?">
+    <input type="url" name="url" placeholder="Link with details or tickets">
+    <textarea name="details" placeholder="Anything else worth knowing. Cover, age limit, why it is good."></textarea>
+    <input type="email" name="submitter" placeholder="Your email, if you want a reply">
+    <div class="hp" aria-hidden="true">
+      <label>Leave this blank<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    </div>
+    <button type="submit">Send it</button>
+  </form>
+  <div class="msg" id="ev-msg"></div>
+  <p class="fine">No promise it runs. We pick what fits the week.</p>
+
+
+  <div class="nav">
+    <a href="/">Home</a><a href="/subscribe/">Subscribe</a><a href="/submit/">Submit an event</a>
+  </div>
+</div>
+<script>
+
+var CHANNEL_KEY = 'pgh_source';
+function urlTag() {
+  var q = new URLSearchParams(location.search);
+  return (q.get('source') || q.get('utm_source') || '').slice(0, 40) || null;
+}
+function fromSearch() {
+  try {
+    var h = new URL(document.referrer).hostname;
+    var hosts = ['google.', 'bing.com', 'duckduckgo.com', 'search.yahoo.com', 'search.brave.com'];
+    for (var i = 0; i < hosts.length; i++) { if (h.indexOf(hosts[i]) !== -1) return true; }
+  } catch (e) {}
+  return false;
+}
+function storedTag() {
+  try { return localStorage.getItem(CHANNEL_KEY); } catch (e) { return null; }
+}
+(function () {
+  var t = urlTag();
+  if (t) { try { localStorage.setItem(CHANNEL_KEY, t); } catch (e) {} return; }
+  // A search arrival only fills an empty memory, so it never overwrites a
+  // remembered channel, and storing it keeps it through the click to /subscribe/.
+  if (!storedTag() && fromSearch()) {
+    try { localStorage.setItem(CHANNEL_KEY, 'search'); } catch (e) {}
+  }
+})();
+function channelTag() {
+  var t = urlTag();
+  if (t) return t;
+  var s = storedTag();
+  if (s) return s;
+  return fromSearch() ? 'search' : null;
+}
+
+function wire(formId, route, okText) {
+  var f = document.getElementById(formId), m = document.getElementById(formId + '-msg');
+  var qsError = new URLSearchParams(location.search).get('e');
+  if (qsError === 'expired') {
+    m.className = 'msg err';
+    m.textContent = 'That confirmation link is too old, so enter your email again and we will send a fresh one.';
+  } else if (qsError === 'badlink') {
+    m.className = 'msg err';
+    m.textContent = 'That link arrived without its code, so enter your email again and we will send a new one.';
+  }
+  f.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var btn = f.querySelector('button');
+    btn.disabled = true; m.className = 'msg'; m.textContent = 'One second...';
+    var data = Object.fromEntries(new FormData(f).entries());
+    // carry the referral code from the link they arrived on
+    var ref = new URLSearchParams(location.search).get('r');
+    if (ref) data.r = ref;
+    // carry the channel tag. footer.py stamps ?source=<venue> onto every
+    // subscribe link it puts in a Facebook, Meetup or Reddit post, so the tag
+    // is already inside links that are live in the wild. Dropping it here made
+    // every one of those signups land as the function's "web" default, which
+    // is indistinguishable from someone typing the domain. channelTag() also
+    // remembers it across pages (see CHANNEL_JS).
+    var src = channelTag();
+    if (src) data.source = src;
+    try {
+      var r = await fetch('https://seswswjbdimrmotofcvj.supabase.co/functions/v1/signup-phoenix/' + route, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
+      });
+      var j = await r.json();
+      if (j.ok) { m.className = 'msg ok'; m.textContent = okText; f.reset(); }
+      else { m.className = 'msg err'; m.textContent = j.error || 'That did not work. Try again?'; }
+    } catch (err) {
+      m.className = 'msg err';
+      m.textContent = 'Could not reach the server. Try again in a minute?';
+    }
+    btn.disabled = false;
+  });
+}
+var FACTS = [];
+
+function randomFact() {
+  if (!FACTS.length) return;
+  var f = FACTS[Math.floor(Math.random() * FACTS.length)];
+  document.getElementById('fact-text').textContent = f.text;
+  var a = document.getElementById('fact-src');
+  a.href = f.url; a.textContent = f.src;
+}
+
+function showReferral() {
+  var code = new URLSearchParams(location.search).get('r');
+  var box = document.getElementById('ref');
+  if (!code || !box) return;
+  var link = 'https://haboobhotlist.com/subscribe?r=' + encodeURIComponent(code);
+  document.getElementById('ref-link').value = link;
+  box.style.display = 'block';
+  document.getElementById('ref-copy').addEventListener('click', function () {
+    var i = document.getElementById('ref-link');
+    i.select(); i.setSelectionRange(0, 99999);
+    try { navigator.clipboard.writeText(i.value); } catch (e) { document.execCommand('copy'); }
+    var b = document.getElementById('ref-copy');
+    b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1800);
+  });
+}
+
+function wireUnsub() {
+  var t = new URLSearchParams(location.search).get('t') || '';
+  var f = document.getElementById('unsub'), m = document.getElementById('unsub-msg');
+  if (!t) {
+    document.getElementById('u-head').textContent = 'That link looks incomplete';
+    document.getElementById('u-body').textContent =
+      'Use the unsubscribe link at the bottom of any issue, or just reply and we will sort it by hand.';
+    f.style.display = 'none';
+    return;
+  }
+  f.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var btn = f.querySelector('button');
+    btn.disabled = true; m.className = 'msg'; m.textContent = 'One second...';
+    try {
+      var r = await fetch('https://seswswjbdimrmotofcvj.supabase.co/functions/v1/signup-phoenix/unsubscribe?t=' + encodeURIComponent(t), {method: 'POST'});
+      var j = await r.json();
+      if (j.ok) {
+        document.getElementById('u-head').textContent = "Done. You're off the list.";
+        document.getElementById('u-body').textContent =
+          'Nothing else will arrive. Thanks for giving it a shot.';
+        document.getElementById('u-fine').textContent =
+          'Changed your mind? The signup form is right where you left it.';
+        f.style.display = 'none'; m.textContent = '';
+      } else {
+        m.className = 'msg err'; m.textContent = 'That did not work. Try again?';
+        btn.disabled = false;
+      }
+    } catch (err) {
+      m.className = 'msg err'; m.textContent = 'Could not reach the server. Try again in a minute?';
+      btn.disabled = false;
+    }
+  });
+}
+
+function wireHold() {
+  var t = new URLSearchParams(location.search).get('t') || '';
+  var f = document.getElementById('hold'), m = document.getElementById('hold-msg');
+  if (!t) {
+    document.getElementById('h-head').textContent = 'That link looks incomplete';
+    document.getElementById('h-body').textContent =
+      'Use the hold link in the preview email, or reply and we will sort it by hand.';
+    f.style.display = 'none';
+    return;
+  }
+  f.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var btn = f.querySelector('button');
+    btn.disabled = true; m.className = 'msg'; m.textContent = 'One second...';
+    try {
+      var r = await fetch('https://seswswjbdimrmotofcvj.supabase.co/functions/v1/signup-phoenix/hold?t=' + encodeURIComponent(t), {method: 'POST'});
+      var j = await r.json();
+      if (j.ok) {
+        document.getElementById('h-head').textContent = 'Held. Thursday will not send it.';
+        document.getElementById('h-body').textContent =
+          'The ' + j.issue_date + ' issue is stopped. Publish it by hand from GitHub Actions when it is ready.';
+        f.style.display = 'none'; m.textContent = '';
+      } else {
+        m.className = 'msg err'; m.textContent = j.error || 'That did not work. Try again?';
+        btn.disabled = false;
+      }
+    } catch (err) {
+      m.className = 'msg err'; m.textContent = 'Could not reach the server. Try again in a minute?';
+      btn.disabled = false;
+    }
+  });
+}
+
+wire('ev', 'submit', 'Got it. Thanks for the tip.');
+</script>
+</body></html>
